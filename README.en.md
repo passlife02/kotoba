@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="README.md">简体中文</a> ·
+  <a href="https://passlife02.github.io/kotoba/">Live demo</a> ·
   <a href="https://github.com/passlife02/kotoba/releases/latest">Download</a> ·
   <a href="docs/PACKAGING.md">Packaging</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
@@ -72,7 +73,7 @@ Download `Kotoba-0.1.0-android-debug.apk` from the latest Release, allow install
 
 ### Option 3 — PWA
 
-Open the GitHub Pages deployment and use **Add to Home Screen**. After the first visit, the app and word data are cached for offline use.
+Open **[https://passlife02.github.io/kotoba/](https://passlife02.github.io/kotoba/)** and use **Add to Home Screen**. After the first visit, the app and word data are cached for offline use.
 
 ### Option 4 — From source (server build)
 

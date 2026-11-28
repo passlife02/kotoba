@@ -1,7 +1,7 @@
 # GitHub 发布清单
 
 目标仓库：[`passlife02/kotoba`](https://github.com/passlife02/kotoba)（已创建，Public）。  
-当前状态（2026-11-28）：代码已推送，`v0.1.0` Release 已发布；**Pages 需手动启用一次**，Topics / Discussions 也需在仓库设置里开启。
+当前状态（2026-11-28）：代码已推送，`v0.1.0` Release 已发布；Pages 已启用并成功部署到 <https://passlife02.github.io/kotoba/>；Topics / Discussions 仍建议在仓库设置里补齐。
 
 这份文档是发布到 GitHub 时的操作清单，技术细节见 [PACKAGING.md](PACKAGING.md)。
 
@@ -58,7 +58,7 @@ offline-first
 | Visibility | Public（内容为 CC BY-NC，公开可读没有问题） |
 | Issues | 开启 |
 | Discussions | 开启（问题、学习反馈、方向讨论） |
-| Pages → Source | **GitHub Actions**（首次需要在 Settings → Pages 手动启用；工作流 token 无权创建站点） |
+| Pages → Source | **GitHub Actions**（已启用，线上地址 <https://passlife02.github.io/kotoba/>） |
 | Actions → General | 允许仓库内的 workflow |
 | Social preview | 上传 `screenshots/dashboard-light.png` 或制作 1280×640 封面 |
 | Releases | 使用 `v*` 标签触发自动打包，或手动上传本地 `release/` 文件 |
