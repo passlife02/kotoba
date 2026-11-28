@@ -33,7 +33,7 @@ APK 是 debug 签名，需要在系统里允许「安装未知来源应用」。
 
 - 确认下载完整（7.2MB）；
 - 卸载旧版本后再装；
-- 确认 Android 版本 ≥ 8（minSdk 24）。
+- 确认 Android 版本 ≥ 7.0（minSdk 24）。
 
 商店上架需要自行配置 release keystore 并构建 AAB，见 [PACKAGING.md](PACKAGING.md)。
 
