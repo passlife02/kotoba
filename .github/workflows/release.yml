@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   desktop:
     name: Windows desktop
@@ -104,6 +108,11 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Generate checksums
+        run: |
+          cd artifacts
+          sha256sum * > ../SHA256SUMS.txt
+          cat ../SHA256SUMS.txt
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
@@ -116,5 +125,9 @@ jobs:
 
             离线安装版内置 10,654 个词条与例句，学习进度保存在本机（Electron 用文件、浏览器/Android 用 IndexedDB）。
             音频使用设备系统日语 TTS；内容来自 egg rolls JLPT 一万词（CC BY-NC 4.0），仅限个人非商业使用。
-          files: artifacts/**/*
+
+            附件校验值见 `SHA256SUMS.txt`。
+          files: |
+            artifacts/**/*
+            SHA256SUMS.txt
           fail_on_unmatched_files: true

@@ -16,6 +16,7 @@
   <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen" />
   <br />
   <img alt="CI" src="https://github.com/passlife02/kotoba/actions/workflows/ci.yml/badge.svg" />
+  <img alt="Pages" src="https://github.com/passlife02/kotoba/actions/workflows/pages.yml/badge.svg" />
   <img alt="Release" src="https://img.shields.io/github/v/release/passlife02/kotoba" />
 </p>
 
@@ -303,6 +304,7 @@ node tests/kana.test.mjs
 ## 文档
 
 - [GitHub 发布清单](docs/GITHUB_PUBLISH.md)：仓库 Description、Topics、Pages、Release 步骤
+- [使用手册](docs/USAGE.md) · [FAQ](docs/FAQ.md)
 - [打包发布](docs/PACKAGING.md)：Windows / Android / PWA 构建、签名、常见问题
 - [PRD](docs/PRD.md) · [架构](docs/ARCHITECTURE.md) · [数据库](docs/DATABASE.md) · [API](docs/API.md)
 - [Roadmap](docs/ROADMAP.md) · [开发状态](docs/DEV_STATUS.md) · [环境检查](docs/ENVIRONMENT_CHECK.md)

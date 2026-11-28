@@ -60,8 +60,10 @@ offline-first
 | Discussions | 开启（问题、学习反馈、方向讨论） |
 | Pages → Source | **GitHub Actions**（已启用，线上地址 <https://passlife02.github.io/kotoba/>） |
 | Actions → General | 允许仓库内的 workflow |
-| Social preview | 上传 `screenshots/dashboard-light.png` 或制作 1280×640 封面 |
+| Social preview | 上传 `screenshots/social-preview.png`（1280×640） |
 | Releases | 使用 `v*` 标签触发自动打包，或手动上传本地 `release/` 文件 |
+
+Social preview 图片已经生成在 `screenshots/social-preview.png`，并同步到 `public/social-preview.png` 供网页 OG 卡片使用。仓库首页 **About → 齿轮 → Social preview** 上传即可。
 
 ## 4. 推送代码
 
@@ -103,6 +105,8 @@ Kotoba-0.1.0-win-x64.exe        107.02 MB
 Kotoba-v0.1.0-android-debug.apk   7.23 MB
 Kotoba-v0.1.0-web.zip             2.31 MB
 ```
+
+SHA-256 校验值见 [releases/v0.1.0.md](releases/v0.1.0.md)。后续 Release 工作流会自动生成并附上 `SHA256SUMS.txt`。
 
 如果只想手动发布：
 

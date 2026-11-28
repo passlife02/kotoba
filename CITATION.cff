@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Kotoba in research or teaching, please cite this repository."
+title: "Kotoba 言葉 — offline-first JLPT vocabulary study app"
+abstract: >-
+  A local-first Japanese JLPT study app with 10,654 words, 18,215 example
+  sentences, FSRS spaced repetition, five quiz formats, statistics, and
+  Windows / Android / PWA builds. Word data comes from the egg rolls JLPT deck
+  (CC BY-NC 4.0); code is MIT.
+authors:
+  - name: "passlife02"
+    website: "https://github.com/passlife02"
+version: "0.1.0"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/passlife02/kotoba"
+url: "https://passlife02.github.io/kotoba/"
+keywords:
+  - japanese
+  - jlpt
+  - language-learning
+  - vocabulary
+  - spaced-repetition
+  - fsrs
+  - flashcards
+  - offline-first

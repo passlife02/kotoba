@@ -12,6 +12,7 @@
   <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen" />
   <br />
   <img alt="CI" src="https://github.com/passlife02/kotoba/actions/workflows/ci.yml/badge.svg" />
+  <img alt="Pages" src="https://github.com/passlife02/kotoba/actions/workflows/pages.yml/badge.svg" />
   <img alt="Release" src="https://img.shields.io/github/v/release/passlife02/kotoba" />
 </p>
 
@@ -19,8 +20,8 @@
   <a href="README.md">简体中文</a> ·
   <a href="https://passlife02.github.io/kotoba/">Live demo</a> ·
   <a href="https://github.com/passlife02/kotoba/releases/latest">Download</a> ·
-  <a href="docs/PACKAGING.md">Packaging</a> ·
-  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="docs/USAGE.md">Usage</a> ·
+  <a href="docs/FAQ.md">FAQ</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 

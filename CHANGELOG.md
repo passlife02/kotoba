@@ -4,6 +4,11 @@ All notable changes to Kotoba are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+- Bilingual README, usage guide, FAQ, screenshot index, citation metadata, and `.editorconfig`.
+- Social preview image and Open Graph / Twitter card metadata for the PWA.
+- SHA-256 checksums in the v0.1.0 release notes; future releases attach `SHA256SUMS.txt`.
+
 ### Planned
 - N5 grammar points and grammar exercises.
 - Listening player with dictation and transcript hiding.
