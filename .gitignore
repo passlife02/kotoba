@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.npm-cache/
+.tmp/
+.env
+data/app.db
+data/app.db-shm
+data/app.db-wal
+data/docs/
+*.log
+.DS_Store
+Thumbs.db
+tools/__pycache__/
+
+# packaging output
+release/
+.android-sdk/
+
+# Capacitor generated / machine-specific files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/capacitor-cordova-android-plugins/
+android/.idea/

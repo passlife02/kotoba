@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  desktop:
+    name: Windows desktop
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run desktop:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotoba-windows
+          path: release/Kotoba-*-win-x64.exe
+          if-no-files-found: error
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+      - run: npm ci
+      - run: npm run build:android
+      - run: npx cap sync android
+      - name: Build debug APK
+        run: |
+          chmod +x android/gradlew
+          cd android
+          ./gradlew assembleDebug --no-daemon
+      - name: Rename APK
+        run: |
+          mkdir -p artifacts
+          cp android/app/build/outputs/apk/debug/app-debug.apk "artifacts/Kotoba-${GITHUB_REF_NAME}-android-debug.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotoba-android
+          path: artifacts/Kotoba-*-android-debug.apk
+          if-no-files-found: error
+
+  web:
+    name: Offline web bundle
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:web
+      - name: Zip static build
+        run: |
+          cd dist
+          zip -r "../Kotoba-${GITHUB_REF_NAME}-web.zip" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kotoba-web
+          path: Kotoba-*-web.zip
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: [desktop, android, web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            Kotoba 言葉 ${{ github.ref_name }}
+
+            - Windows 便携版：`Kotoba-*-win-x64.exe`（未签名，首次运行可能出现 SmartScreen 提示）
+            - Android：`Kotoba-*-android-debug.apk`（debug 签名，可直接侧载；上架商店需自行配置 release 签名）
+            - Web / PWA：`Kotoba-*-web.zip`，也可直接用 GitHub Pages 部署
+
+            离线安装版内置 10,654 个词条与例句，学习进度保存在本机（Electron 用文件、浏览器/Android 用 IndexedDB）。
+            音频使用设备系统日语 TTS；内容来自 egg rolls JLPT 一万词（CC BY-NC 4.0），仅限个人非商业使用。
+          files: artifacts/**/*
+          fail_on_unmatched_files: true

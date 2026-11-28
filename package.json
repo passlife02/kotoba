@@ -1,0 +1,89 @@
+{
+  "name": "kotoba",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Kotoba 言葉 — 本地优先的日语 JLPT 学习平台（词汇 / FSRS 复习 / 测验 / 统计 / AI 辅导）",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"node --watch-path=server server/index.mjs\" \"vite\"",
+    "dev:api": "node --watch-path=server server/index.mjs",
+    "dev:web": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build",
+    "build:local": "npm run check && vite build --mode desktop",
+    "build:desktop": "npm run check && vite build --mode desktop",
+    "build:android": "npm run check && vite build --mode android",
+    "build:web": "npm run check && vite build --mode web",
+    "start": "node --disable-warning=ExperimentalWarning server/index.mjs",
+    "preview": "npm run build && npm start",
+    "preview:local": "vite preview --port 5180 --strictPort",
+    "desktop:dev": "npm run build:desktop && node node_modules/electron/install.js && electron .",
+    "desktop:build": "npm run build:desktop && node node_modules/electron/install.js && electron-builder --win portable",
+    "android:add": "cap add android",
+    "android:sync": "npm run build:android && cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug",
+    "test": "node --test tests",
+    "seed": "node server/seed.mjs --force"
+  },
+  "dependencies": {
+    "@capacitor-community/text-to-speech": "^8.0.2",
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "clsx": "^2.1.1",
+    "express": "^5.1.0",
+    "lucide-react": "^0.544.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.1",
+    "ts-fsrs": "^6.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3",
+    "@tailwindcss/vite": "^4.1.13",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.5.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "concurrently": "^9.2.1",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  },
+  "build": {
+    "appId": "app.kotoba.japanese",
+    "productName": "Kotoba",
+    "copyright": "Kotoba contributors",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "data/jlpt.json",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Kotoba-${version}-win-x64.exe"
+    }
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
