@@ -41,8 +41,8 @@
 
 | 形态 | 产物 | 说明 |
 | --- | --- | --- |
-| Windows 便携版 | `release/Kotoba-0.1.0-win-x64.exe` | Electron，无需安装 Node；双击即用，离线可用 |
-| Android | `release/Kotoba-0.1.0-android-debug.apk` | Capacitor，debug 签名可直接侧载；离线可用 |
+| Windows 便携版 | Release 附件 `Kotoba-0.1.0-win-x64.exe` | Electron，无需安装 Node；双击即用，离线可用 |
+| Android | Release 附件 `Kotoba-v0.1.0-android-debug.apk` | Capacitor，debug 签名可直接侧载；离线可用 |
 | Web / PWA | `npm run build:web` 或 GitHub Pages | 可「添加到主屏幕」，首次访问后离线缓存 |
 | 源码服务版 | `npm start` | 可播放牌组 27,000 条音频、连接 AI 私教 |
 
