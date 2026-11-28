@@ -10,10 +10,14 @@
   <img alt="version" src="https://img.shields.io/badge/version-0.1.0-green" />
   <img alt="platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20Web-8a5cf5" />
   <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen" />
+  <br />
+  <img alt="CI" src="https://github.com/passlife02/kotoba/actions/workflows/ci.yml/badge.svg" />
+  <img alt="Release" src="https://img.shields.io/github/v/release/passlife02/kotoba" />
 </p>
 
 <p align="center">
   <a href="README.md">简体中文</a> ·
+  <a href="https://github.com/passlife02/kotoba/releases/latest">Download</a> ·
   <a href="docs/PACKAGING.md">Packaging</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>

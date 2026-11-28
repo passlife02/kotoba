@@ -14,10 +14,14 @@
   <img alt="version" src="https://img.shields.io/badge/version-0.1.0-green" />
   <img alt="platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20Web-8a5cf5" />
   <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen" />
+  <br />
+  <img alt="CI" src="https://github.com/passlife02/kotoba/actions/workflows/ci.yml/badge.svg" />
+  <img alt="Release" src="https://img.shields.io/github/v/release/passlife02/kotoba" />
 </p>
 
 <p align="center">
   <a href="README.en.md">English</a> ·
+  <a href="https://github.com/passlife02/kotoba/releases/latest">下载最新版</a> ·
   <a href="docs/PACKAGING.md">打包发布</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="CONTRIBUTING.md">参与贡献</a>
@@ -45,6 +49,8 @@
 | Android | Release 附件 `Kotoba-v0.1.0-android-debug.apk` | Capacitor，debug 签名可直接侧载；离线可用 |
 | Web / PWA | `npm run build:web` 或 GitHub Pages | 可「添加到主屏幕」，首次访问后离线缓存 |
 | 源码服务版 | `npm start` | 可播放牌组 27,000 条音频、连接 AI 私教 |
+
+下载入口：[最新 Release](https://github.com/passlife02/kotoba/releases/latest)。
 
 离线安装版内置 11MB 词库，学习进度存在 IndexedDB，FSRS 在浏览器内计算，发音调用设备系统 TTS。牌组音频与在线 AI 只在服务版可用。完整构建、签名与发布步骤见 [docs/PACKAGING.md](docs/PACKAGING.md)。
 

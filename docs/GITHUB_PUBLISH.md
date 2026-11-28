@@ -1,6 +1,8 @@
 # GitHub 发布清单
 
-目标仓库：[`passlife02/kotoba`](https://github.com/passlife02/kotoba)（建议 Public）。  
+目标仓库：[`passlife02/kotoba`](https://github.com/passlife02/kotoba)（已创建，Public）。  
+当前状态（2026-11-28）：代码已推送，`v0.1.0` Release 已发布；**Pages 需手动启用一次**，Topics / Discussions 也需在仓库设置里开启。
+
 这份文档是发布到 GitHub 时的操作清单，技术细节见 [PACKAGING.md](PACKAGING.md)。
 
 ## 1. 仓库 About
@@ -56,7 +58,7 @@ offline-first
 | Visibility | Public（内容为 CC BY-NC，公开可读没有问题） |
 | Issues | 开启 |
 | Discussions | 开启（问题、学习反馈、方向讨论） |
-| Pages → Source | **GitHub Actions** |
+| Pages → Source | **GitHub Actions**（首次需要在 Settings → Pages 手动启用；工作流 token 无权创建站点） |
 | Actions → General | 允许仓库内的 workflow |
 | Social preview | 上传 `screenshots/dashboard-light.png` 或制作 1280×640 封面 |
 | Releases | 使用 `v*` 标签触发自动打包，或手动上传本地 `release/` 文件 |
@@ -92,7 +94,17 @@ git push origin v0.1.0
 3. 生成 `Kotoba-v0.1.0-web.zip`；
 4. 创建 GitHub Release 并附加三个文件。
 
-发布说明可以参考 [docs/releases/v0.1.0.md](releases/v0.1.0.md)。如果只想手动发布：
+发布说明可以参考 [docs/releases/v0.1.0.md](releases/v0.1.0.md)。当前已发布的 Release：
+
+```text
+https://github.com/passlife02/kotoba/releases/tag/v0.1.0
+
+Kotoba-0.1.0-win-x64.exe        107.02 MB
+Kotoba-v0.1.0-android-debug.apk   7.23 MB
+Kotoba-v0.1.0-web.zip             2.31 MB
+```
+
+如果只想手动发布：
 
 1. 打 tag 并 push；
 2. 在 GitHub **Releases → Draft a new release** 选择该 tag；

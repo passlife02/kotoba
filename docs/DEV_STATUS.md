@@ -58,6 +58,7 @@
 | Windows 打包 | `npm run desktop:build` | `release/Kotoba-0.1.0-win-x64.exe` 107MB；asar 内含 `dist/index.html`、`data/jlpt.json`、`electron/main.cjs` |
 | Android 打包 | `gradlew assembleDebug` | `app-debug.apk` 7.4MB；package `app.kotoba.japanese`；versionName `0.1.0`；label `Kotoba 言葉`；targetSdk 36；APK 内 `assets/public/data/jlpt.json` 11.2MB |
 | 服务版回归 | CDP（`tools/probe.mjs`） | 重构后全页面与移动端通过，控制台 0 错误 |
+| GitHub 发布 | `git push` + Actions | 仓库 `passlife02/kotoba`；CI / Release 成功；`v0.1.0` 三个附件已上传；Pages 等待手动启用 |
 
 ## 3. 未完成 / 已知问题
 
