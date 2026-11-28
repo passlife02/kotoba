@@ -1,5 +1,5 @@
 /* Kotoba offline shell. Data and app assets are cached on first visit. */
-const CACHE = "kotoba-shell-v2";
+const CACHE = "kotoba-shell-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
