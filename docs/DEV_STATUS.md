@@ -53,7 +53,7 @@
 | API 冒烟 | `/api/health`、`/api/meta`、`/api/words`、`/api/dashboard`、`/api/study/queue`、`/api/study/grade`、`HEAD /media/...` | 全部 200 / 正常 JSON |
 | 音频 | `HEAD /media/高校_コーコー━_0_NHK-2016-260118.mp3` | 200 |
 | 交互验收 | CDP（`tools/probe.mjs`） | 移动端 `innerWidth=390, scrollWidth=390`；先测/揭示/评分、翻卡、小测作答、词条抽屉、Ctrl+K 搜索、深色切换均可用；控制台 0 错误 |
-| 视觉验收 | `docs/screenshots/` | 桌面浅色/深色、词库、新学、复习、小测、统计、词条、移动端 |
+| 视觉验收 | `screenshots/` | 桌面浅色/深色、词库、新学、复习、小测、统计、词条、移动端 |
 | 离线模式 | CDP（`tools/probe-local.mjs`，5180 静态服务） | 加载 10,654 词；新学→评分；刷新后 IndexedDB 进度保留（1 词）；小测作答；Service Worker=1；390px 无溢出；控制台 0 错误 |
 | Windows 打包 | `npm run desktop:build` | `release/Kotoba-0.1.0-win-x64.exe` 107MB；asar 内含 `dist/index.html`、`data/jlpt.json`、`electron/main.cjs` |
 | Android 打包 | `gradlew assembleDebug` | `app-debug.apk` 7.4MB；package `app.kotoba.japanese`；versionName `0.1.0`；label `Kotoba 言葉`；targetSdk 36；APK 内 `assets/public/data/jlpt.json` 11.2MB |

@@ -1,0 +1,53 @@
+name: ✨ Feature request
+description: Suggest a learning feature, UI improvement, or developer experience change.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Large features are easier to discuss first. Please explain the learning problem before the implementation.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the learner scenario, not only the UI.
+      placeholder: "When I review N3 words, I want ... so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Sketches, references, or API ideas are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Learning flow (study/review)
+        - Lexicon / content
+        - Quiz / FSRS
+        - Statistics
+        - AI tutor
+        - Desktop / Android / PWA
+        - Packaging / CI
+        - Accessibility / design
+        - Documentation
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions first.
+          required: true
+        - label: This does not require distributing unauthorized exam papers, textbooks, or audio.
+          required: true

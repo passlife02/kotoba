@@ -1,22 +1,41 @@
-# Kotoba 言葉
+<p align="center">
+  <img src="screenshots/dashboard-light.png" width="880" alt="Kotoba 言葉 学习台" />
+</p>
 
-> 本地优先的日语 JLPT 学习台：10,654 词、18,215 条例句、27,097 条音频，FSRS 间隔复习、五类小测、学习统计与可选 AI 私教。
+<h1 align="center">Kotoba 言葉</h1>
 
-![学习台](docs/screenshots/dashboard-light.png)
+<p align="center">
+  <b>离线优先的日语 JLPT 学习台</b><br />
+  10,654 词 · 18,215 条例句 · FSRS 间隔复习 · 五类小测 · Windows / Android / PWA
+</p>
+
+<p align="center">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--NC%204.0-blue" />
+  <img alt="version" src="https://img.shields.io/badge/version-0.1.0-green" />
+  <img alt="platforms" src="https://img.shields.io/badge/platform-Windows%20%7C%20Android%20%7C%20Web-8a5cf5" />
+  <img alt="status" src="https://img.shields.io/badge/status-active-brightgreen" />
+</p>
+
+<p align="center">
+  <a href="README.en.md">English</a> ·
+  <a href="docs/PACKAGING.md">打包发布</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">参与贡献</a>
+</p>
 
 | 词库 | 复习翻卡 |
 | --- | --- |
-| ![词库](docs/screenshots/vocabulary.png) | ![复习](docs/screenshots/review.png) |
+| ![词库](screenshots/vocabulary.png) | ![复习](screenshots/review.png) |
 
 | 新学 · 先测后学 | 小测 · 即时反馈 |
 | --- | --- |
-| ![新学](docs/screenshots/study.png) | ![小测](docs/screenshots/quiz.png) |
+| ![新学](screenshots/study.png) | ![小测](screenshots/quiz.png) |
 
 | 学习统计 | 深色主题 |
 | --- | --- |
-| ![统计](docs/screenshots/stats.png) | ![深色](docs/screenshots/dashboard-dark.png) |
+| ![统计](screenshots/stats.png) | ![深色](screenshots/dashboard-dark.png) |
 
-> 移动端截图见 [`docs/screenshots/mobile.png`](docs/screenshots/mobile.png)。
+> 移动端截图见 [`screenshots/mobile.png`](screenshots/mobile.png)。
 
 ## 三种安装形态
 
@@ -28,6 +47,19 @@
 | 源码服务版 | `npm start` | 可播放牌组 27,000 条音频、连接 AI 私教 |
 
 离线安装版内置 11MB 词库，学习进度存在 IndexedDB，FSRS 在浏览器内计算，发音调用设备系统 TTS。牌组音频与在线 AI 只在服务版可用。完整构建、签名与发布步骤见 [docs/PACKAGING.md](docs/PACKAGING.md)。
+
+## 项目背景
+
+日语学习者通常有三类工具：Anki 牌组内容扎实但查词、统计和移动端体验割裂；背单词 App 交互顺滑但词库封闭、广告和订阅多；在线课程完整但需要持续联网。
+
+Kotoba 想解决的是「**内容可控 + 复习科学 + 跨端可安装 + 数据不出本机**」这四件事：
+
+- 词库直接来自开放的 JLPT 一万词牌组，释义、例句、振假名和音调都保留；
+- 复习交给 FSRS，而不是简单的「认识/不认识」；
+- 同一份前端可出 Windows 便携版、Android APK 和可离线 PWA；
+- 服务版与安装版都不需要账号，学习记录只存在本机。
+
+这个项目不是要替代 Anki 或 Duolingo，而是给「想认真背词、又不想被平台绑定」的人一个顺手的工作台。
 
 ## 为什么是它
 
@@ -108,6 +140,34 @@ npm start
 ```
 
 音频不会被复制进项目，服务端按文件名直接读取并缓存。目录不可用时，单词与例句会退回浏览器日语 TTS（建议 Edge）。离线安装包（exe/APK/PWA）不读取这些文件，统一使用设备 TTS。
+
+## 配置说明
+
+### 环境变量
+
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `PORT` | `5178` | 服务版监听端口 |
+| `HOST` | `127.0.0.1` | 只监听本机；改成 `0.0.0.0` 前请自行加访问控制 |
+| `MEDIA_ROOT` | `media/` | 牌组音频目录 |
+| `DB_PATH` | `data/app.db` | SQLite 路径 |
+
+复制 `.env.example` 为 `.env` 后修改；应用不会自动加载 `.env`，请在启动命令前设置环境变量。
+
+### AI 私教
+
+服务版在「设置 → AI 私教」填写 OpenAI 兼容的 Base URL、模型和 API Key 后启用：
+
+- 例如 `https://api.deepseek.com/v1` + `deepseek-chat`；
+- 密钥只存本机 SQLite，导出备份时会被剔除；
+- 离线安装版不连接在线模型，保留本地词条讲解。
+
+### 离线 / 服务模式
+
+不需要手动配置。构建脚本通过 `VITE_APP_MODE=local` 切换：
+
+- `npm start` / `npm run build` → 服务版；
+- `npm run build:web` / `build:desktop` / `build:android` → 离线版。
 
 ## 打包
 
@@ -233,9 +293,41 @@ node tests/kana.test.mjs
 - 单用户、无账号、无多设备同步；服务版默认只监听 `127.0.0.1`。
 - Electron GUI 未能在开发沙箱中启动验证（无桌面会话）；产物、asar 内容与离线前端已分别验证。
 
+## 文档
+
+- [GitHub 发布清单](docs/GITHUB_PUBLISH.md)：仓库 Description、Topics、Pages、Release 步骤
+- [打包发布](docs/PACKAGING.md)：Windows / Android / PWA 构建、签名、常见问题
+- [PRD](docs/PRD.md) · [架构](docs/ARCHITECTURE.md) · [数据库](docs/DATABASE.md) · [API](docs/API.md)
+- [Roadmap](docs/ROADMAP.md) · [开发状态](docs/DEV_STATUS.md) · [环境检查](docs/ENVIRONMENT_CHECK.md)
+- [许可证审计](docs/LICENSE_AUDIT.md) · [v0.1.0 发布说明](docs/releases/v0.1.0.md)
+- [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全政策](SECURITY.md)
+
 ## Roadmap
 
 见 [`docs/ROADMAP.md`](docs/ROADMAP.md)：语法 / 听力 / 阅读 → 真题与模拟考 → Flutter 客户端 → 账号与同步 → 内容后台与 MCP 自动开发。
+
+## 参与贡献
+
+欢迎提交 Issue、Bug 反馈、内容校对和 Pull Request。
+
+- 开始前请读 [CONTRIBUTING.md](CONTRIBUTING.md)、[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)；
+- 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要公开贴 API Key 或用户数据；
+- 适合第一次参与的方向：N5 语法条目、听力听写、更多测试、移动端细节、文档校对；
+- Issue / PR 模板已放在 [.github](.github)。
+
+## 支持项目
+
+如果 Kotoba 对你的日语学习有帮助：
+
+- 在 GitHub 上点一个 **Star**；
+- 把仓库分享给正在备考 JLPT 的朋友；
+- 提交真实使用反馈、词条勘误或 Pull Request；
+- 在 Release 页面下载对应平台版本并试用。
+
+## 联系方式
+
+- Bug / 功能建议：[GitHub Issues](https://github.com/passlife02/kotoba/issues)
+- 使用讨论与方向：[GitHub Discussions](https://github.com/passlife02/kotoba/discussions)
 
 ## 致谢
 
